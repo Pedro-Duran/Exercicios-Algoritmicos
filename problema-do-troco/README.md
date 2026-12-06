@@ -22,7 +22,7 @@ testar.sh         roda os testes no Linux/Mac
 
 ## Abrir no editor
 
-Abra a pasta `problema-do-troco` no **VS Code** (com a extensão *Extension Pack for Java*) ou no **IntelliJ**.
+Abra a pasta `problema-do-troco` no **IntelliJ**.
 
 Você só edita **um arquivo**: `src/Troco.java`. Nele estão as 5 funções com
 `throw new UnsupportedOperationException("A FAZER");` — apague essa linha e escreva o seu código no lugar.
