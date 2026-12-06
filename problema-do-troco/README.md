@@ -20,18 +20,26 @@ testar.bat        roda os testes no Windows
 testar.sh         roda os testes no Linux/Mac
 ```
 
-## Como rodar
+## Abrir no editor
 
-Precisa de Java 17 ou mais novo. Na pasta do repositório:
+Abra a pasta `problema-do-troco` no **VS Code** (com a extensão *Extension Pack for Java*) ou no **IntelliJ**.
+
+Você só edita **um arquivo**: `src/Troco.java`. Nele estão as 5 funções com
+`throw new UnsupportedOperationException("A FAZER");` — apague essa linha e escreva o seu código no lugar.
+
+## Testar
+
+Precisa de Java 17 ou mais novo. No terminal, dentro da pasta `problema-do-troco`:
 
 ```powershell
+.\testar.bat 1      # compila e roda os testes do exercício 1
 .\testar.bat        # todos os exercícios
-.\testar.bat 2      # só o exercício 2
 ```
 
-(No Linux/Mac: `./testar.sh` e `./testar.sh 2`.)
+(No Linux/Mac: `./testar.sh 1` e `./testar.sh`.)
 
-Cada teste mostra `[OK]`, `[ERRO]` (com o esperado e o obtido) ou `[A FAZER]`.
+Cada teste aparece como `[OK]`, `[ERRO]` (mostrando o esperado e o que o seu código devolveu) ou `[A FAZER]`.
+Quando o exercício 1 estiver todo `[OK]`, passe para `.\testar.bat 2`, e assim por diante.
 
 ## Os exercícios
 
