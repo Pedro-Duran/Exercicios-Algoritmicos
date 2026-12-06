@@ -20,7 +20,9 @@ public class Troco {
 
     /** Quantas moedas a contagem usa no total. Ex.: {1, 0, 2, 1, 1, 0} -> 5 */
     public static int totalDeMoedas(int[] contagem) {
-        throw new UnsupportedOperationException("A FAZER");
+        int total = 0;
+        for (int c : contagem) total += c;
+        return total;
     }
 
     /**
@@ -29,7 +31,12 @@ public class Troco {
      * Devolva false também se algum número da contagem for negativo.
      */
     public static boolean formaOAlvo(int alvo, int[] moedas, int[] contagem) {
-        throw new UnsupportedOperationException("A FAZER");
+        int soma = 0;
+        for (int i = 0; i < moedas.length; i++) {
+            if (contagem[i] < 0) return false;
+            soma += contagem[i] * moedas[i];
+        }
+        return soma == alvo;
     }
 
     // =====================================================================
@@ -45,7 +52,13 @@ public class Troco {
      * Dica: percorra "moedas" de trás para frente.
      */
     public static int[] guloso(int alvo, int[] moedas) {
-        throw new UnsupportedOperationException("A FAZER");
+        int[] contagem = new int[moedas.length];
+        int falta = alvo;
+        for (int i = moedas.length - 1; i >= 0; i--) {   // da maior para a menor
+            contagem[i] = falta / moedas[i];               // quantas dessa moeda cabem
+            falta -= contagem[i] * moedas[i];
+        }
+        return falta == 0 ? contagem : null;               // sobrou algo: o guloso travou
     }
 
     // =====================================================================
@@ -61,7 +74,18 @@ public class Troco {
      * Complexidade: O(alvo x número de moedas).
      */
     public static int minimoDeMoedas(int alvo, int[] moedas) {
-        throw new UnsupportedOperationException("A FAZER");
+        final int INFINITO = Integer.MAX_VALUE;
+        int[] melhor = new int[alvo + 1];
+        java.util.Arrays.fill(melhor, INFINITO);
+        melhor[0] = 0;
+        for (int v = 1; v <= alvo; v++) {
+            for (int m : moedas) {
+                if (m <= v && melhor[v - m] != INFINITO) {
+                    melhor[v] = Math.min(melhor[v], melhor[v - m] + 1);
+                }
+            }
+        }
+        return melhor[alvo] == INFINITO ? -1 : melhor[alvo];
     }
 
     // =====================================================================
@@ -77,7 +101,13 @@ public class Troco {
      * Ex.: moedas {1, 3, 4} -> 6   (guloso: 4 + 1 + 1; ótimo: 3 + 3)
      */
     public static int menorContraexemplo(int[] moedas, int limite) {
-        throw new UnsupportedOperationException("A FAZER");
+        for (int v = 1; v <= limite; v++) {
+            int otimo = minimoDeMoedas(v, moedas);
+            if (otimo == -1) continue;                     // impossível para todo mundo: não conta
+            int[] g = guloso(v, moedas);
+            if (g == null || totalDeMoedas(g) > otimo) return v;
+        }
+        return -1;
     }
 
     // =====================================================================
@@ -94,6 +124,8 @@ public class Troco {
      * Use esse limite e o exercício 4. Considere que "moedas" sempre contém o 1 e tem pelo menos 2 moedas.
      */
     public static boolean ehCanonico(int[] moedas) {
-        throw new UnsupportedOperationException("A FAZER");
+        int n = moedas.length;
+        int limite = moedas[n - 1] + moedas[n - 2] - 1;    // basta testar abaixo desse valor
+        return menorContraexemplo(moedas, limite) == -1;
     }
 }
